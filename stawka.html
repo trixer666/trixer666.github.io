@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kalkulator stawki godzinowej freelancera — ile brać za godzinę</title>
+<meta name="description" content="Policz, ile naprawdę musisz brać za godzinę jako freelancer: cel netto, urlop, chorobowe, niepłatne godziny, podatki. Darmowy kalkulator stawki godzinowej.">
+<link rel="canonical" href="https://trixer666.github.io/stawka.html">
+<meta property="og:title" content="Kalkulator stawki godzinowej freelancera">
+<meta property="og:description" content="Ile brać za godzinę, żeby wyjść na swoje? Policz z urlopem, niepłatnymi godzinami i podatkiem.">
+<meta property="og:image" content="https://avatars.githubusercontent.com/trixer666">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pl_PL">
+<meta property="og:url" content="https://trixer666.github.io/stawka.html">
+<meta name="theme-color" content="#0f1115">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><text y='14' font-size='14'>🧮</text></svg>">
+<link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Kalkulator stawki godzinowej freelancera",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Web",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "PLN" },
+  "inLanguage": "pl"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "Dlaczego tylko 60% godzin freelancera jest płatnych?", "acceptedAnswer": { "@type": "Answer", "text": "Pisanie ofert, wyceny, rozmowy z klientami, poprawki i nauka nowych narzędzi nie są fakturowane, a zajmują 30-50% czasu pracy typowego freelancera." } },
+    { "@type": "Question", "name": "Podawać stawkę godzinową czy cenę za projekt?", "acceptedAnswer": { "@type": "Answer", "text": "Za projekt - wyliczoną ze stawki godzinowej razy szacowane godziny z buforem 20-30%. Klient dostaje przewidywalną cenę, a Ty nie karzesz się za szybką pracę." } },
+    { "@type": "Question", "name": "Co zrobić, gdy rynek nie akceptuje mojej stawki?", "acceptedAnswer": { "@type": "Answer", "text": "Zmienić ofertę: zawęzić specjalizację, poprawić portfolio i pokazać mierzalne efekty. Stawka poniżej kosztów to praca na stratę." } }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#tresc">Przejdź do treści</a>
+<header class="site">
+  <span class="brand">📡 Patryk</span>
+  <nav aria-label="Menu główne">
+  <a href="index.html">Portfolio</a>
+  <a href="stawka.html" aria-current="page">Kalkulator stawki</a>
+  <a href="dzialalnosc.html">Limit bez firmy</a>
+  <a href="vat.html">Brutto/netto</a>
+  <a href="umowa.html">Umowa o dzieło</a>
+  <a href="wycena.html">Wycena projektu</a>
+  <a href="waluty.html">Stawki walutowe</a>
+  </nav>
+</header>
+<main id="tresc">
+  <h1>Kalkulator stawki godzinowej freelancera</h1>
+  <p>Większość początkujących freelancerów liczy tak: „chcę 6000 zł, pracuję 160 h, czyli 37 zł/h".
+  I potem dziwi się, że ledwo wychodzi na zero. Ten kalkulator liczy uczciwie: z urlopem,
+  chorobowym, godzinami niepłatnymi (oferty, poprawki, rozmowy) i podatkiem.</p>
+
+  <div class="ad-slot" aria-hidden="true">miejsce reklamowe</div>
+
+  <div class="card">
+    <label for="cel">Ile chcesz mieć „na rękę" miesięcznie (zł)</label>
+    <input id="cel" type="number" value="6000" min="0" step="100">
+    <label for="dniwolne">Dni wolnych w roku (urlop + święta + chorobowe)</label>
+    <input id="dniwolne" type="number" value="40" min="0" max="200">
+    <label for="hdzien">Godzin pracy dziennie</label>
+    <input id="hdzien" type="number" value="8" min="1" max="16">
+    <label for="billable">Ile % godzin to praca płatna (reszta: oferty, poprawki, administracja)</label>
+    <input id="billable" type="number" value="60" min="10" max="100">
+    <label for="podatek">Podatki i składki łącznie (%)</label>
+    <input id="podatek" type="number" value="25" min="0" max="60">
+    <button id="licz">Policz stawkę</button>
+    <p class="result" id="wynik" role="status">—</p>
+  </div>
+  <noscript><p class="card">Ten kalkulator liczy w przeglądarce i wymaga włączonego JavaScript. Wzór ręczny: (cel netto ÷ (1 − podatek)) ÷ płatne godziny miesięcznie.</p></noscript>
+
+  <h2>Jak to jest liczone?</h2>
+  <p>Rok ma ~250 dni roboczych. Odejmujemy Twoje dni wolne, mnożymy przez godziny dziennie i przez
+  procent godzin płatnych — to są godziny, które realnie zafakturujesz. Cel netto powiększamy
+  o podatki i składki, dzielimy przez 12 miesięcy i przez płatne godziny miesięcznie.</p>
+
+  <h2>Punkty odniesienia: typowe stawki na polskim rynku</h2>
+  <p>Żeby Twoja wyliczona stawka nie wisiała w próżni: w Polsce freelancerzy IT na początku
+  drogi biorą zwykle 60–100 zł/h, doświadczeni programiści 120–250 zł/h, graficy 50–120 zł/h,
+  copywriterzy 40–90 zł/h, a specjaliści od automatyzacji i botów 100–200 zł/h. To szerokie
+  widełki rynkowe — konkretna stawka zależy od niszy, portfolio i tego, jak mierzalny efekt
+  dajesz klientowi. Jeśli Twój wynik z kalkulatora wychodzi powyżej widełek, nie tnij ceny:
+  zawęź specjalizację i pokaż dowody (projekty, liczby, opinie), bo za konkret klienci płacą.</p>
+
+  <h2>Najczęstsze pytania</h2>
+  <div class="card">
+    <h3>Dlaczego tylko 60% godzin jest płatnych?</h3>
+    <p>Bo pisanie ofert, wyceny, rozmowy z klientami, poprawki „po godzinach" i nauka nowych
+    narzędzi nie są fakturowane — a zajmują u typowego freelancera 30–50% czasu pracy.</p>
+    <h3>Jaką stawkę podawać klientowi: godzinową czy za projekt?</h3>
+    <p>Za projekt — wyliczoną z tej stawki razy szacowane godziny z buforem 20–30%. Klient
+    dostaje przewidywalną cenę, Ty nie karzesz się za szybką pracę.</p>
+    <h3>Co jeśli rynek „nie przyjmie" mojej stawki?</h3>
+    <p>To sygnał, żeby zmienić ofertę (specjalizacja, nisza, lepsze portfolio), a nie dopłacać
+    do pracy. Stawka poniżej kosztów to praca na stratę — widać to dopiero po roku.</p>
+  </div>
+
+  <div class="ad-slot" aria-hidden="true">miejsce reklamowe</div>
+
+  <p>Narzędzie zrobił <a href="index.html">Patryk</a> — buduję boty i automatyzacje dla
+  freelancerów i firm. Zobacz też: <a href="dzialalnosc.html">limit działalności
+  nierejestrowanej</a> i <a href="vat.html">kalkulator brutto/netto</a>.</p>
+</main>
+<footer class="site">
+  <p>© 2026 Patryk · <a href="mailto:patrykjaros529@gmail.com">kontakt</a> · Kalkulator ma charakter
+  poglądowy — wysokość podatków i składek zależy od Twojej formy opodatkowania. ·
+  <a href="polityka.html">Polityka prywatności</a></p>
+</footer>
+<script>
+document.getElementById('licz').addEventListener('click', () => {
+  const cel = +document.getElementById('cel').value || 0;
+  const wolne = +document.getElementById('dniwolne').value || 0;
+  const hDzien = +document.getElementById('hdzien').value || 8;
+  const billable = (+document.getElementById('billable').value || 60) / 100;
+  const podatek = (+document.getElementById('podatek').value || 0) / 100;
+  const dniRobocze = Math.max(250 - wolne, 1);
+  const hPlatneMies = dniRobocze * hDzien * billable / 12;
+  const brutto = cel / Math.max(1 - podatek, 0.01);
+  const stawka = brutto / Math.max(hPlatneMies, 1);
+  document.getElementById('wynik').innerHTML =
+    `Musisz brać co najmniej <strong>${Math.ceil(stawka)} zł/h</strong> ` +
+    `(${Math.round(hPlatneMies)} płatnych godzin/mies., ${Math.round(brutto)} zł przychodu/mies.)`;
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kalkulator brutto/netto VAT 2026 — przelicz cenę z VAT i bez VAT</title>
+<meta name="description" content="Szybki kalkulator VAT: przelicz netto na brutto i brutto na netto dla stawek 23%, 8%, 5% i 0%. Idealny do wycen B2B i faktur. Działa offline, za darmo.">
+<link rel="canonical" href="https://trixer666.github.io/vat.html">
+<meta property="og:title" content="Kalkulator brutto/netto VAT">
+<meta property="og:description" content="Przelicz netto ↔ brutto dla 23%, 8%, 5% i 0% VAT. Szybko, za darmo.">
+<meta property="og:image" content="https://avatars.githubusercontent.com/trixer666">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pl_PL">
+<meta property="og:url" content="https://trixer666.github.io/vat.html">
+<meta name="theme-color" content="#0f1115">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><text y='14' font-size='14'>💱</text></svg>">
+<link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Kalkulator brutto/netto VAT",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Web",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "PLN" },
+  "inLanguage": "pl"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "Czy freelancer bez firmy dolicza VAT?", "acceptedAnswer": { "@type": "Answer", "text": "Na działalności nierejestrowanej najczęściej korzystasz ze zwolnienia podmiotowego do 200 000 zł rocznie i nie doliczasz VAT. Sprawdź wyjątki, np. usługi doradcze." } },
+    { "@type": "Question", "name": "Klient podaje budżet brutto - ile dostanę netto?", "acceptedAnswer": { "@type": "Answer", "text": "Przy 23% VAT z 1230 zł brutto zostaje 1000 zł netto. Netto = brutto podzielone przez 1,23." } }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#tresc">Przejdź do treści</a>
+<header class="site">
+  <span class="brand">📡 Patryk</span>
+  <nav aria-label="Menu główne">
+  <a href="index.html">Portfolio</a>
+  <a href="stawka.html">Kalkulator stawki</a>
+  <a href="dzialalnosc.html">Limit bez firmy</a>
+  <a href="vat.html" aria-current="page">Brutto/netto</a>
+  <a href="umowa.html">Umowa o dzieło</a>
+  <a href="wycena.html">Wycena projektu</a>
+  <a href="waluty.html">Stawki walutowe</a>
+  </nav>
+</header>
+<main id="tresc">
+  <h1>Kalkulator brutto / netto (VAT)</h1>
+  <p>Wpisz kwotę, wybierz stawkę VAT i kierunek przeliczenia — wynik masz od razu,
+  razem z kwotą samego podatku. Przydatne przy wycenach B2B, fakturach i zakupach „na firmę".</p>
+  <p>Najczęstszy przypadek u freelancerów: klient firmowy podaje budżet <em>netto</em>, a osoba
+  prywatna myśli kwotami <em>brutto</em> — przez to łatwo o nieporozumienie przy wycenie.
+  Zanim podasz cenę, ustal z klientem, o której kwocie rozmawiacie, a tym kalkulatorem
+  przeliczysz ją w obie strony w sekundę, dla każdej stawki VAT.</p>
+
+  <div class="ad-slot" aria-hidden="true">miejsce reklamowe</div>
+
+  <div class="card">
+    <label for="kwota">Kwota (zł)</label>
+    <input id="kwota" type="number" value="1000" min="0" step="0.01">
+    <label for="stawka">Stawka VAT</label>
+    <select id="stawka">
+      <option value="0.23" selected>23%</option>
+      <option value="0.08">8%</option>
+      <option value="0.05">5%</option>
+      <option value="0">0%</option>
+    </select>
+    <label for="kierunek">Kierunek</label>
+    <select id="kierunek">
+      <option value="n2b" selected>netto → brutto</option>
+      <option value="b2n">brutto → netto</option>
+    </select>
+    <button id="licz">Przelicz</button>
+    <p class="result" id="wynik" role="status">—</p>
+  </div>
+  <noscript><p class="card">Kalkulator wymaga JavaScript. Ręcznie: brutto = netto × (1 + stawka VAT); netto = brutto ÷ (1 + stawka VAT).</p></noscript>
+
+  <h2>Ściąga: najczęstsze stawki VAT</h2>
+  <table>
+    <tr><th>Stawka</th><th>Co obejmuje (przykłady)</th></tr>
+    <tr><td>23%</td><td>stawka podstawowa — większość towarów i usług, w tym usługi IT</td></tr>
+    <tr><td>8%</td><td>m.in. niektóre usługi budowlane, gastronomia</td></tr>
+    <tr><td>5%</td><td>m.in. podstawowe produkty spożywcze, książki</td></tr>
+    <tr><td>0%</td><td>m.in. wewnątrzwspólnotowa dostawa towarów, eksport</td></tr>
+  </table>
+
+  <h2>Przykłady z życia</h2>
+  <p>Wyceniasz stronę na <strong>1000 zł netto</strong> dla firmy: na fakturze z 23% VAT będzie
+  <strong>1230 zł brutto</strong>, z czego 230 zł to podatek, który odprowadzasz — Twoje pozostaje 1000 zł.
+  Klient indywidualny mówi, że ma <strong>5000 zł brutto</strong> budżetu: przy 23% VAT realnie
+  rozmawiacie o <strong>4065,04 zł netto</strong>. Usługa z 8% VAT za 2000 zł netto to
+  <strong>2160 zł brutto</strong>. Dlatego zawsze dopytaj, czy budżet jest „z VAT czy bez" —
+  przy większych kwotach różnica robi się bolesna. Jeśli korzystasz ze zwolnienia podmiotowego
+  (do 200 000 zł rocznie), wystawiasz rachunki bez VAT i ten problem Cię nie dotyczy.</p>
+
+  <h2>Najczęstsze pytania</h2>
+  <div class="card">
+    <h3>Freelancer bez firmy a VAT — czy doliczam?</h3>
+    <p>Na działalności nierejestrowanej najczęściej korzystasz ze zwolnienia podmiotowego
+    (limit 200 000 zł rocznie) i nie doliczasz VAT. Sprawdź wyjątki (np. usługi doradcze).</p>
+    <h3>Klient podaje budżet brutto — ile dostanę?</h3>
+    <p>Przełącz kalkulator na „brutto → netto". Przy 23% z 1230 zł brutto zostaje 1000 zł netto.</p>
+  </div>
+
+  <div class="ad-slot" aria-hidden="true">miejsce reklamowe</div>
+
+  <p>Narzędzie zrobił <a href="index.html">Patryk</a>. Zobacz też:
+  <a href="stawka.html">kalkulator stawki godzinowej</a> i
+  <a href="dzialalnosc.html">limit działalności nierejestrowanej</a>.</p>
+</main>
+<footer class="site">
+  <p>© 2026 Patryk · <a href="mailto:patrykjaros529@gmail.com">kontakt</a> · Kalkulator poglądowy —
+  stawki VAT zależą od rodzaju towaru/usługi. · <a href="polityka.html">Polityka prywatności</a></p>
+</footer>
+<script>
+document.getElementById('licz').addEventListener('click', () => {
+  const kwota = +document.getElementById('kwota').value || 0;
+  const vat = +document.getElementById('stawka').value;
+  const kier = document.getElementById('kierunek').value;
+  let netto, brutto;
+  if (kier === 'n2b') { netto = kwota; brutto = kwota * (1 + vat); }
+  else { brutto = kwota; netto = kwota / (1 + vat); }
+  const podatek = brutto - netto;
+  document.getElementById('wynik').innerHTML =
+    `netto: <strong>${netto.toFixed(2)} zł</strong> · VAT: <strong>${podatek.toFixed(2)} zł</strong> · brutto: <strong>${brutto.toFixed(2)} zł</strong>`;
+});
+</script>
+</body>
+</html>

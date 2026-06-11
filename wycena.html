@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kalkulator wyceny projektu — jak wycenić stronę, bota, logo</title>
+<meta name="description" content="Wycena projektu dla freelancera: godziny × stawka + bufor na poprawki + koszty zewnętrzne. Policz widełki, zanim podasz cenę klientowi. Za darmo.">
+<link rel="canonical" href="https://trixer666.github.io/wycena.html">
+<meta property="og:title" content="Kalkulator wyceny projektu freelancera">
+<meta property="og:description" content="Godziny × stawka + bufor + koszty. Policz widełki wyceny, zanim podasz cenę klientowi.">
+<meta property="og:image" content="https://avatars.githubusercontent.com/trixer666">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pl_PL">
+<meta property="og:url" content="https://trixer666.github.io/wycena.html">
+<meta name="theme-color" content="#0f1115">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><text y='14' font-size='14'>📋</text></svg>">
+<link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Kalkulator wyceny projektu",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Web",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "PLN" },
+  "inLanguage": "pl"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "Po co bufor w wycenie projektu?", "acceptedAnswer": { "@type": "Answer", "text": "Bo zakres zawsze rośnie: poprawki, niedoszacowane integracje, komunikacja. Bufor 20-30% to różnica między zyskiem a dopłacaniem do projektu." } },
+    { "@type": "Question", "name": "Czy pokazywać klientowi stawkę godzinową?", "acceptedAnswer": { "@type": "Answer", "text": "Nie musisz. Podaj cenę za całość i zakres, który ona obejmuje. Stawka godzinowa to Twoje narzędzie do policzenia ceny, nie element oferty." } },
+    { "@type": "Question", "name": "Ile zaliczki brać przy projekcie?", "acceptedAnswer": { "@type": "Answer", "text": "Standard to 30-50% z góry przy nowych klientach. Zaliczka filtruje niepoważnych zamawiających i zabezpiecza Twój czas." } }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#tresc">Przejdź do treści</a>
+<header class="site">
+  <span class="brand">📡 Patryk</span>
+  <nav aria-label="Menu główne">
+  <a href="index.html">Portfolio</a>
+  <a href="stawka.html">Kalkulator stawki</a>
+  <a href="dzialalnosc.html">Limit bez firmy</a>
+  <a href="vat.html">Brutto/netto</a>
+  <a href="umowa.html">Umowa o dzieło</a>
+  <a href="wycena.html" aria-current="page">Wycena projektu</a>
+  <a href="waluty.html">Stawki walutowe</a>
+  </nav>
+</header>
+<main id="tresc">
+  <h1>Kalkulator wyceny projektu — policz widełki, zanim podasz cenę</h1>
+  <p>Najdroższy błąd freelancera to wycena „z powietrza" rzucona w rozmowie. Ten kalkulator
+  liczy cenę tak, jak robią to doświadczeni wykonawcy: realne godziny × Twoja stawka,
+  plus bufor na poprawki i niespodzianki, plus koszty zewnętrzne (licencje, hosting, grafiki).</p>
+
+  <div class="ad-slot" aria-hidden="true">miejsce reklamowe</div>
+
+  <div class="card">
+    <label for="godziny">Szacowane godziny pracy</label>
+    <input id="godziny" type="number" value="30" min="1" step="1">
+    <label for="stawka">Twoja stawka (zł/h) — nie znasz? <a href="stawka.html">policz tutaj</a></label>
+    <input id="stawka" type="number" value="100" min="1" step="5">
+    <label for="bufor">Bufor na poprawki i niespodzianki (%)</label>
+    <input id="bufor" type="number" value="25" min="0" max="100">
+    <label for="koszty">Koszty zewnętrzne: licencje, hosting, zdjęcia (zł)</label>
+    <input id="koszty" type="number" value="0" min="0" step="10">
+    <button id="licz">Policz wycenę</button>
+    <p class="result" id="wynik" role="status">—</p>
+  </div>
+  <noscript><p class="card">Kalkulator wymaga JavaScript. Ręcznie: cena = godziny × stawka × (1 + bufor%) + koszty zewnętrzne.</p></noscript>
+
+  <h2>Jak prezentować wycenę klientowi?</h2>
+  <p>Podawaj <strong>widełki</strong>: dolna kwota to wariant minimalny, górna — z buforem.
+  Klient dostaje przedział „od–do" i listę tego, co obejmuje cena. Jeśli zakres urośnie
+  w trakcie, masz już ustaloną stawkę za rozszerzenia. Przy nowych klientach standardem
+  jest zaliczka 30–50% przed startem — poważny zamawiający nie ma z tym problemu.</p>
+
+  <h2>Trzy zasady, które ratują marżę</h2>
+  <ul class="checks">
+    <li><strong>Spisz zakres</strong> — jedno zdanie „co wchodzi, a co nie" w ofercie ucina dyskusje o „drobne poprawki" za darmo,</li>
+    <li><strong>Licz wszystko</strong> — rozmowy, wdrożenie i instruktaż to też godziny pracy,</li>
+    <li><strong>Nie schodź poniżej widełek</strong> — zamiast obniżać cenę, zmniejsz zakres („w tym budżecie zrobię X bez Y").</li>
+  </ul>
+
+  <h2>Przykład z życia</h2>
+  <p>Bot monitorujący ceny: szacujesz 30 godzin przy stawce 100 zł/h, bufor 25%, do tego
+  20 zł miesięcznie za serwer po stronie klienta. Widełki: <strong>3000–3750 zł</strong>
+  plus koszty hostingu, zaliczka 30% to ok. 1125 zł. Jeśli klient chce taniej — wycinasz
+  z zakresu np. panel www i zostawiasz same alerty, zamiast schodzić ze stawki.</p>
+
+  <h2>Najczęstsze pytania</h2>
+  <div class="card">
+    <h3>Po co bufor, skoro umiem szacować?</h3>
+    <p>Bo zakres zawsze rośnie: poprawki, niedoszacowane integracje, komunikacja. Bufor 20–30%
+    to różnica między zyskiem a dopłacaniem do projektu z własnej kieszeni.</p>
+    <h3>Czy pokazywać klientowi stawkę godzinową?</h3>
+    <p>Nie musisz. Podaj cenę za całość i zakres, który obejmuje. Stawka to Twoje narzędzie
+    do policzenia ceny, nie element oferty.</p>
+    <h3>Ile zaliczki brać?</h3>
+    <p>30–50% z góry przy nowych klientach. Zaliczka filtruje niepoważnych zamawiających.</p>
+  </div>
+
+  <div class="ad-slot" aria-hidden="true">miejsce reklamowe</div>
+
+  <p>Narzędzie zrobił <a href="index.html">Patryk</a>. Policz też:
+  <a href="stawka.html">swoją stawkę godzinową</a>,
+  <a href="umowa.html">netto z umowy o dzieło</a> i
+  <a href="dzialalnosc.html">limit działalności bez firmy</a>.</p>
+</main>
+<footer class="site">
+  <p>© 2026 Patryk · <a href="mailto:patrykjaros529@gmail.com">kontakt</a> · Kalkulator poglądowy —
+  ostateczna cena zależy od projektu. · <a href="polityka.html">Polityka prywatności</a></p>
+</footer>
+<script>
+document.getElementById('licz').addEventListener('click', () => {
+  const h = +document.getElementById('godziny').value || 0;
+  const st = +document.getElementById('stawka').value || 0;
+  const buf = (+document.getElementById('bufor').value || 0) / 100;
+  const koszty = +document.getElementById('koszty').value || 0;
+  const min = h * st + koszty;
+  const max = h * st * (1 + buf) + koszty;
+  const zaliczka = Math.round(max * 0.3);
+  document.getElementById('wynik').innerHTML =
+    `Widełki: <strong>${Math.round(min)}–${Math.round(max)} zł</strong> · sugerowana zaliczka (30%): <strong>${zaliczka} zł</strong>`;
+});
+</script>
+</body>
+</html>

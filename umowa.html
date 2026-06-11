@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kalkulator umowy o dzieło — ile dostaniesz na rękę?</title>
+<meta name="description" content="Policz netto z umowy o dzieło: koszty uzyskania przychodu 20% lub 50% (prawa autorskie), podatek 12%. Darmowy kalkulator dla freelancerów i twórców.">
+<link rel="canonical" href="https://trixer666.github.io/umowa.html">
+<meta property="og:title" content="Kalkulator umowy o dzieło — netto na rękę">
+<meta property="og:description" content="Brutto z umowy → netto na rękę: KUP 20% lub 50%, podatek 12%. Szybko i za darmo.">
+<meta property="og:image" content="https://avatars.githubusercontent.com/trixer666">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pl_PL">
+<meta property="og:url" content="https://trixer666.github.io/umowa.html">
+<meta name="theme-color" content="#0f1115">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><text y='14' font-size='14'>✍️</text></svg>">
+<link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Kalkulator umowy o dzieło",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Web",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "PLN" },
+  "inLanguage": "pl"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "Kiedy mogę zastosować 50% kosztów uzyskania przychodu?", "acceptedAnswer": { "@type": "Answer", "text": "Gdy w umowie przenosisz prawa autorskie do utworu i mieścisz się w rocznym limicie 50% KUP. Zapis o przeniesieniu praw musi być w umowie." } },
+    { "@type": "Question", "name": "Czy umowę o dzieło trzeba zgłaszać do ZUS?", "acceptedAnswer": { "@type": "Answer", "text": "Zamawiający zgłasza umowę o dzieło na formularzu RUD w ciągu 7 dni - to ewidencja, nie składki. Nie dotyczy umów z własnym pracodawcą." } },
+    { "@type": "Question", "name": "Ile procent brutto dostanę na rękę z umowy o dzieło?", "acceptedAnswer": { "@type": "Answer", "text": "Przy kosztach 20% dostajesz 90,4% brutto, przy kosztach 50% (prawa autorskie) - 94% brutto. Zaliczka PIT wynosi 12% podstawy." } }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#tresc">Przejdź do treści</a>
+<header class="site">
+  <span class="brand">📡 Patryk</span>
+  <nav aria-label="Menu główne">
+  <a href="index.html">Portfolio</a>
+  <a href="stawka.html">Kalkulator stawki</a>
+  <a href="dzialalnosc.html">Limit bez firmy</a>
+  <a href="vat.html">Brutto/netto</a>
+  <a href="umowa.html" aria-current="page">Umowa o dzieło</a>
+  <a href="wycena.html">Wycena projektu</a>
+  <a href="waluty.html">Stawki walutowe</a>
+  </nav>
+</header>
+<main id="tresc">
+  <h1>Kalkulator umowy o dzieło — ile dostaniesz na rękę?</h1>
+  <p>Umowa o dzieło to najczęstsza forma rozliczenia jednorazowych projektów: logo, strona,
+  tekst, skrypt. Od brutto odejmuje się tylko zaliczkę na podatek — wysokość zależy od
+  kosztów uzyskania przychodu (KUP): standardowo 20%, a przy przeniesieniu praw autorskich 50%.</p>
+
+  <div class="ad-slot" aria-hidden="true">miejsce reklamowe</div>
+
+  <div class="card">
+    <label for="brutto">Kwota brutto z umowy (zł)</label>
+    <input id="brutto" type="number" value="2000" min="0" step="50">
+    <label for="kup">Koszty uzyskania przychodu</label>
+    <select id="kup">
+      <option value="0.2" selected>20% — standardowe</option>
+      <option value="0.5">50% — przeniesienie praw autorskich</option>
+    </select>
+    <button id="licz">Policz netto</button>
+    <p class="result" id="wynik" role="status">—</p>
+  </div>
+  <noscript><p class="card">Kalkulator wymaga JavaScript. Ręcznie: netto = brutto − 12% × (brutto − KUP), gdzie KUP to 20% lub 50% brutto.</p></noscript>
+
+  <h2>Jak to jest liczone?</h2>
+  <p>Podstawa opodatkowania = brutto minus KUP (20% albo 50% brutto). Zaliczka na PIT to 12%
+  podstawy. Netto = brutto minus zaliczka. Przy KUP 20% dostajesz <strong>90,4%</strong> kwoty
+  brutto, przy KUP 50% — <strong>94%</strong>. Czyste dzieło (bez umowy z własnym pracodawcą)
+  nie podlega składkom ZUS, dlatego z tej samej kwoty zostaje Ci więcej niż na zleceniu.</p>
+
+  <h2>Dzieło czy zlecenie — co wybrać?</h2>
+  <p>Dzieło rozliczasz za <em>rezultat</em> (konkretna strona, logo, skrypt) — bez ZUS, ale też
+  bez ubezpieczenia. Zlecenie to umowa starannego działania — ze składkami (chyba że jesteś
+  studentem do 26. roku życia: wtedy zlecenie jest bez ZUS i bez PIT, brutto ≈ netto).
+  Za błędne zakwalifikowanie umowy odpowiada zamawiający, ale przy projektach „na rezultat"
+  dzieło jest naturalnym wyborem.</p>
+
+  <h2>Najczęstsze pytania</h2>
+  <div class="card">
+    <h3>Kiedy mogę zastosować 50% KUP?</h3>
+    <p>Gdy w umowie przenosisz prawa autorskie do utworu (grafika, kod, tekst) i mieścisz się
+    w rocznym limicie 50% KUP. Zapis o przeniesieniu praw musi być w umowie.</p>
+    <h3>Czy umowa o dzieło wymaga zgłoszenia?</h3>
+    <p>Zamawiający zgłasza umowę o dzieło do ZUS na formularzu RUD w ciągu 7 dni — to tylko
+    ewidencja, nie składki. Nie dotyczy umów z własnym pracodawcą.</p>
+    <h3>A co z kwotą wolną?</h3>
+    <p>Zaliczka 12% jest pobierana niezależnie od kwoty wolnej — jeśli Twoje roczne dochody są
+    niskie, nadpłatę odzyskasz w rozliczeniu PIT za dany rok.</p>
+  </div>
+
+  <div class="ad-slot" aria-hidden="true">miejsce reklamowe</div>
+
+  <p>Narzędzie zrobił <a href="index.html">Patryk</a>. Zobacz też:
+  <a href="stawka.html">ile brać za godzinę</a>,
+  <a href="dzialalnosc.html">limit działalności nierejestrowanej</a> i
+  <a href="vat.html">kalkulator brutto/netto</a>.</p>
+</main>
+<footer class="site">
+  <p>© 2026 Patryk · <a href="mailto:patrykjaros529@gmail.com">kontakt</a> · Kalkulator poglądowy —
+  nie uwzględnia umów z własnym pracodawcą ani ulg indywidualnych. ·
+  <a href="polityka.html">Polityka prywatności</a></p>
+</footer>
+<script>
+document.getElementById('licz').addEventListener('click', () => {
+  const brutto = +document.getElementById('brutto').value || 0;
+  const kup = +document.getElementById('kup').value;
+  const podstawa = Math.round(brutto * (1 - kup));
+  const pit = Math.round(podstawa * 0.12);
+  const netto = brutto - pit;
+  document.getElementById('wynik').innerHTML =
+    `Na rękę: <strong>${netto.toFixed(2)} zł</strong> (KUP: ${(kup * 100)}%, zaliczka PIT: ${pit.toFixed(2)} zł)`;
+});
+</script>
+</body>
+</html>

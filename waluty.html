@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stawka w EUR/USD na złote — kalkulator dla freelancera</title>
+<meta name="description" content="Przelicz stawkę lub fakturę z EUR, USD i GBP na złote: wpisz kurs (np. z NBP), policz wartość w PLN i zobacz, ile zjada przewalutowanie. Za darmo.">
+<link rel="canonical" href="https://trixer666.github.io/waluty.html">
+<meta property="og:title" content="Stawka w EUR/USD na złote — kalkulator">
+<meta property="og:description" content="Ile naprawdę wynosi Twoja zagraniczna stawka w PLN? Przelicz z własnym kursem i prowizją przewalutowania.">
+<meta property="og:image" content="https://avatars.githubusercontent.com/trixer666">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pl_PL">
+<meta property="og:url" content="https://trixer666.github.io/waluty.html">
+<meta name="theme-color" content="#0f1115">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><text y='14' font-size='14'>💶</text></svg>">
+<link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Kalkulator stawki walutowej freelancera",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Web",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "PLN" },
+  "inLanguage": "pl"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "Jaki kurs przyjąć do faktury walutowej?", "acceptedAnswer": { "@type": "Answer", "text": "Do rozliczenia podatkowego przyjmuje się średni kurs NBP z ostatniego dnia roboczego poprzedzającego wystawienie faktury lub uzyskanie przychodu." } },
+    { "@type": "Question", "name": "Ile kosztuje przewalutowanie wypłaty z zagranicy?", "acceptedAnswer": { "@type": "Answer", "text": "Tradycyjne banki i PayPal potrafią doliczyć 2-4% spreadu. Konta multiwalutowe przeliczają blisko kursu rynkowego - przy regularnych wypłatach różnica robi setki złotych rocznie." } },
+    { "@type": "Question", "name": "Czy podawać zagranicznemu klientowi stawkę w PLN?", "acceptedAnswer": { "@type": "Answer", "text": "Nie - podawaj stawkę w walucie klienta (EUR/USD). Ryzyko kursowe uwzględnij w cenie, a tym kalkulatorem sprawdzisz, ile to wynosi w złotych." } }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#tresc">Przejdź do treści</a>
+<header class="site">
+  <span class="brand">📡 Patryk</span>
+  <nav aria-label="Menu główne">
+  <a href="index.html">Portfolio</a>
+  <a href="stawka.html">Kalkulator stawki</a>
+  <a href="dzialalnosc.html">Limit bez firmy</a>
+  <a href="vat.html">Brutto/netto</a>
+  <a href="umowa.html">Umowa o dzieło</a>
+  <a href="wycena.html">Wycena projektu</a>
+  <a href="waluty.html" aria-current="page">Stawki walutowe</a>
+  </nav>
+</header>
+<main id="tresc">
+  <h1>Stawka w EUR/USD na złote — ile naprawdę zarabiasz?</h1>
+  <p>Pracujesz dla klienta z Niemiec za 40 EUR/h albo łapiesz zlecenia na Freelancer.com
+  w dolarach? Ten kalkulator przelicza zagraniczne stawki i faktury na złote — z kursem,
+  który sam wpisujesz (np. aktualny średni NBP), oraz z prowizją przewalutowania, którą
+  pobiera Twój bank lub platforma płatnicza.</p>
+
+  <div class="ad-slot" aria-hidden="true">miejsce reklamowe</div>
+
+  <div class="card">
+    <label for="kwota">Kwota w walucie obcej</label>
+    <input id="kwota" type="number" value="40" min="0" step="1">
+    <label for="waluta">Waluta</label>
+    <select id="waluta">
+      <option value="EUR" selected>EUR</option>
+      <option value="USD">USD</option>
+      <option value="GBP">GBP</option>
+    </select>
+    <label for="kurs">Kurs do PLN (sprawdź aktualny średni kurs NBP)</label>
+    <input id="kurs" type="number" value="4.30" min="0" step="0.01">
+    <label for="prowizja">Prowizja przewalutowania (%) — bank/PayPal: zwykle 2–4, konto multiwalutowe: ~0–1</label>
+    <input id="prowizja" type="number" value="2" min="0" max="15" step="0.5">
+    <button id="licz">Przelicz na złote</button>
+    <p class="result" id="wynik" role="status">—</p>
+  </div>
+  <noscript><p class="card">Kalkulator wymaga JavaScript. Ręcznie: PLN = kwota × kurs × (1 − prowizja%).</p></noscript>
+
+  <h2>Dlaczego prowizja ma takie znaczenie?</h2>
+  <p>Przy fakturze na 2000 EUR i kursie 4,30 różnica między przewalutowaniem za 0,5%
+  a 3,5% to <strong>258 zł na jednej fakturze</strong>. Przy dwunastu fakturach rocznie
+  robi się z tego ponad trzy tysiące złotych — czyli realnie jedna dodatkowa faktura
+  w roku, którą oddajesz pośrednikowi za samo przeliczenie waluty. Dlatego freelancerzy
+  pracujący z zagranicą trzymają wypłaty na kontach multiwalutowych i przewalutowują
+  po kursie bliskim rynkowemu.</p>
+
+  <h2>Kurs do podatku a kurs „na rękę"</h2>
+  <p>To dwie różne rzeczy: do PIT przyjmujesz średni kurs NBP z dnia roboczego
+  poprzedzającego przychód (niezależnie od tego, po ile faktycznie wymieniłeś), a na konto
+  trafia kwota po kursie i prowizji Twojego pośrednika płatności. Ten kalkulator pokazuje
+  drugą wartość — tę, którą realnie dysponujesz.</p>
+
+  <h2>Najczęstsze pytania</h2>
+  <div class="card">
+    <h3>Jaki kurs przyjąć do faktury?</h3>
+    <p>Do rozliczenia podatkowego: średni kurs NBP z ostatniego dnia roboczego
+    poprzedzającego wystawienie faktury lub uzyskanie przychodu.</p>
+    <h3>Ile zjada przewalutowanie?</h3>
+    <p>Banki i PayPal potrafią doliczyć 2–4% spreadu. Konta multiwalutowe przeliczają
+    blisko kursu rynkowego — przy regularnych wypłatach to setki złotych różnicy rocznie.</p>
+    <h3>Podawać klientowi stawkę w PLN czy w jego walucie?</h3>
+    <p>W walucie klienta (EUR/USD) — tak wycenia cały rynek. Ryzyko kursowe wlicz w stawkę,
+    a tym kalkulatorem sprawdzisz, ile to złotych.</p>
+  </div>
+
+  <div class="ad-slot" aria-hidden="true">miejsce reklamowe</div>
+
+  <p>Narzędzie zrobił <a href="index.html">Patryk</a>. Policz też:
+  <a href="stawka.html">swoją stawkę godzinową</a>,
+  <a href="wycena.html">wycenę projektu</a> i
+  <a href="dzialalnosc.html">limit działalności bez firmy</a>.</p>
+</main>
+<footer class="site">
+  <p>© 2026 Patryk · <a href="mailto:patrykjaros529@gmail.com">kontakt</a> · Kurs wpisujesz
+  samodzielnie — kalkulator nie pobiera danych z sieci. ·
+  <a href="polityka.html">Polityka prywatności</a></p>
+</footer>
+<script>
+document.getElementById('licz').addEventListener('click', () => {
+  const kwota = +document.getElementById('kwota').value || 0;
+  const waluta = document.getElementById('waluta').value;
+  const kurs = +document.getElementById('kurs').value || 0;
+  const prow = (+document.getElementById('prowizja').value || 0) / 100;
+  const brutto = kwota * kurs;
+  const netto = brutto * (1 - prow);
+  const strata = brutto - netto;
+  document.getElementById('wynik').innerHTML =
+    `${kwota} ${waluta} ≈ <strong>${netto.toFixed(2)} zł</strong> po przewalutowaniu ` +
+    `(${brutto.toFixed(2)} zł po kursie, prowizja: −${strata.toFixed(2)} zł)`;
+});
+</script>
+</body>
+</html>
